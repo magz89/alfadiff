@@ -33,3 +33,7 @@ expand **File selection blocked? Paste log text manually**.
 
 The free comparison runs fully in your browser. No diagnostic logs are included
 in this repository. VIN and other identifiers may be present in your own files.
+
+## Cloudflare Workers auto deployment
+
+Cloudflare Workers Builds is connected to the `main` branch and uses `npx wrangler deploy`. Pushing commits to `main` triggers a deployment. The browser-based comparison remains free and read-only.
