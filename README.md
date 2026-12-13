@@ -1,4 +1,4 @@
-# AlfaDiff — AlfaOBD diagnostic log comparison
+# Config Diff Check — AlfaOBD diagnostic log comparison
 
 A free, browser-only tool for comparing **two textual AlfaOBD BCM diagnostic logs**.
 
@@ -26,7 +26,7 @@ expand **File selection blocked? Paste log text manually**.
 
 - Supports selected text-log layouts; **binary ConfigBackup files are not supported**.
 - Do not use output as the sole basis for safety-critical vehicle configuration changes.
-- The optional paid AI report is **not active** in this static version.
+- All available features are free; no registration or payment required.
 - This is an independent project, not affiliated with AlfaOBD or vehicle manufacturers.
 
 ## Privacy
