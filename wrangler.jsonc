@@ -1,7 +1,14 @@
 {
   "name": "drop-81712f82-b47",
   "compatibility_date": "2026-12-13",
+  "workers_dev": true,
   "assets": {
     "directory": "."
-  }
+  },
+  "routes": [
+    {
+      "pattern": "volkov.link",
+      "custom_domain": true
+    }
+  ]
 }
