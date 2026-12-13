@@ -4,5 +4,11 @@
   "workers_dev": true,
   "assets": {
     "directory": "."
-  }
+  },
+  "routes": [
+    {
+      "pattern": "volkov.ing",
+      "custom_domain": true
+    }
+  ]
 }
