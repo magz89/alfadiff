@@ -7,7 +7,7 @@
   },
   "routes": [
     {
-      "pattern": "volkov.ing",
+      "pattern": "bodycmp.volkov.ing",
       "custom_domain": true
     }
   ]
