@@ -1,0 +1,7 @@
+# Files not needed by the public Cloudflare site
+README.md
+wrangler.jsonc
+.nojekyll
+.git
+.github
+.assetsignore
