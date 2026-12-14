@@ -1,3 +1,5 @@
-# Publish only the browser app. Never expose repository files, build output or metadata.
+# Publish only browser assets. Diagnostic inputs remain on the user's device.
 *
 !index.html
+!wk2-site-decoder.js
+!wk2-bcm-map.json

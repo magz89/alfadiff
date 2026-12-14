@@ -1,39 +1,36 @@
-# Config Diff Check — AlfaOBD diagnostic log comparison
+# Config Diff Check — AlfaOBD log and WK2 BCM backup comparison
 
-A free, browser-only tool for comparing **two textual AlfaOBD BCM diagnostic logs**.
+A browser-only tool for comparing **AlfaOBD System ID logs** and **WK2 BCM `ConfigBackup_*.txt` HEX backups**.
 
-- Read-only: never writes to vehicles.
-- Files are processed locally in your browser; no upload server.
-- Compares configuration values and highlights missing/non-comparable parameters.
-- CSV export, sample data, and manual text-paste input.
-- Works on GitHub Pages with no build step.
+- Upload two logs, two backups or one of each.
+- Decode 826 WK2 Continental MY2020 BCM configuration options from HEX into AlfaOBD names and values.
+- Changes first; choose **All** to see unchanged settings.
+- Export CSV, or use permanent **System ID A / System ID B** text areas.
+- Read-only: no ECU connection, vehicle writes or PROXI.
+- Processing happens locally in your browser. Inputs are not sent to a server.
 
-## GitHub Pages
+## Live site
 
-1. Put `index.html`, `.nojekyll`, and `README.md` in the **root** of the repository.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select **main** and **/(root)**, then Save.
-5. Your site will appear at `https://YOUR-USERNAME.github.io/REPOSITORY/`.
+[bodycmp.volkov.ing](https://bodycmp.volkov.ing) — Cloudflare Workers Assets; changes to main deploy automatically.
+
+## Site assets
+
+- `index.html`: comparison UI and legacy System ID reader.
+- `wk2-site-decoder.js`: read-only browser parser for saved `62xxxx` UDS responses.
+- `wk2-bcm-map.json`: model-specific WK2 BCM DID/bit/length/label/enum lookup.
+- `.assetsignore`: includes only the browser app files.
 
 ## Usage
 
-Open the site, choose two `.log` / `.txt` files, click **Compare configurations**, inspect
-the differences, and download the CSV. If file selection is blocked by an embedded browser,
-expand **File selection blocked? Paste log text manually**.
+Choose a `BODY_CHRYSLER_Info*.log` file or `ConfigBackup_*.txt` on each side and click **Compare**. The tool detects the file format automatically. The default **Changes** view lists different values; **All** includes unchanged options. **Not comparable** shows missing entries.
 
-## Limitations
+Backups are checked for valid HEX, duplicate DIDs and missing required fields. Logs use the most complete System ID snapshot for the latest VIN.
 
-- Supports selected text-log layouts; **binary ConfigBackup files are not supported**.
-- Do not use output as the sole basis for safety-critical vehicle configuration changes.
-- All available features are free; no registration or payment required.
-- This is an independent project, not affiliated with AlfaOBD or vehicle manufacturers.
+## Important limitations
 
-## Privacy
-
-The free comparison runs fully in your browser. No diagnostic logs are included
-in this repository. VIN and other identifiers may be present in your own files.
-
-## Cloudflare Workers auto deployment
-
-Cloudflare Workers Builds is connected to the `main` branch and uses `npx wrangler deploy`. Pushing commits to `main` triggers a deployment. The browser-based comparison remains free and read-only.
+- The HEX map is specific to **WK2 Continental MY2020**, configuration variant `_14165`; other BCM variants may decode incorrectly.
+- Mixed-format and different-date comparisons can show differences due to formatting or changes made between readings.
+- Unknown manufacturer array codes are labeled as numeric codes rather than guessed.
+- Diagnostic inputs and VINs are not included in the repository.
+- Do not rely on this output alone for safety-critical vehicle configuration changes.
+- Independent project; not affiliated with AlfaOBD or the manufacturer.
