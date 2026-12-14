@@ -83,7 +83,7 @@
       const did = dataset.dids[didIndex];
       const section = dataset.groups[groupIndex];
       const value = extractField(responses.get(did), bit, length);
-      if (value === null) incomplete++;
+      if (value === null) { incomplete++; continue; }
       const output = displayValue(value, dataset.arrays[arrayIndex], choices || [], history);
       entries.set(`${section} / ${name}`, { section, label:name, value:output, numeric:value, did, bit, length });
     }
